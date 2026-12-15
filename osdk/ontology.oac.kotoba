@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tomoshibi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tomoshibievangelismactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tomoshibi")
+  (:iri-base "https://itonami.cloud/ns/tomoshibi-evangelism-actor#")
+
+  (class :tomoshibi-evangelism-actor/EvangelismGate
+    (:extends [:kotoba/Resource])
+    (:implements [:tomoshibi-evangelism-actor/DomainGovernedArtifact])
+    (:primary-key :tomoshibi-evangelism-actor/gateId)
+    (:required [:tomoshibi-evangelism-actor/gateId :tomoshibi-evangelism-actor/scannerVersion :tomoshibi-evangelism-actor/aggregateFirstEnforced :tomoshibi-evangelism-actor/optOutRespected :tomoshibi-evangelism-actor/nonCoerciveVerified :tomoshibi-evangelism-actor/lastScanTimestamp :tomoshibi-evangelism-actor/contentId])
+    (:invariant "A gate evaluation must confirm aggregateFirstEnforced, optOutRespected, and nonCoerciveVerified are all true before any content can proceed")
+    (:meaning "Invariant enforcement for the evangelism gate scanner"))
+
+  (class :tomoshibi-evangelism-actor/InvitationalContent
+    (:extends [:kotoba/Resource])
+    (:implements [:tomoshibi-evangelism-actor/DomainGovernedArtifact])
+    (:primary-key :tomoshibi-evangelism-actor/contentId)
+    (:required [:tomoshibi-evangelism-actor/contentId :tomoshibi-evangelism-actor/contentTitle :tomoshibi-evangelism-actor/contentBody :tomoshibi-evangelism-actor/doctrineSection :tomoshibi-evangelism-actor/draftTimestamp :tomoshibi-evangelism-actor/publicationStatus :tomoshibi-evangelism-actor/suppressId])
+    (:invariant "Once a GovernorDecision is recorded with outcome 'approve' or 'reject', no further governor decisions may be created for the same Invitation")
+    (:meaning "State machine invariant for governor decisions"))
+
+  (class :tomoshibi-evangelism-actor/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:tomoshibi-evangelism-actor/DomainGovernedArtifact])
+    (:primary-key :tomoshibi-evangelism-actor/decisionId)
+    (:required [:tomoshibi-evangelism-actor/decisionId :tomoshibi-evangelism-actor/decisionOutcome :tomoshibi-evangelism-actor/rationale :tomoshibi-evangelism-actor/decisionTimestamp :tomoshibi-evangelism-actor/governorActorDid :tomoshibi-evangelism-actor/contentId])
+    (:invariant "A LeashCredential may only authorize InvitationalContent whose doctrineSection matches the leash's declared scope and whose actorDid matches")
+    (:meaning "Authorization invariant for leash credentials"))
+
+  (class :tomoshibi-evangelism-actor/WitnessJournal
+    (:extends [:kotoba/Resource])
+    (:implements [:tomoshibi-evangelism-actor/DomainGovernedArtifact])
+    (:primary-key :tomoshibi-evangelism-actor/journalEntryId)
+    (:required [:tomoshibi-evangelism-actor/journalEntryId :tomoshibi-evangelism-actor/eventType :tomoshibi-evangelism-actor/eventPayload :tomoshibi-evangelism-actor/eventTimestamp :tomoshibi-evangelism-actor/journalSequence :tomoshibi-evangelism-actor/decisionId])
+    (:invariant "A SuppressRecord with suppressReversible=false may not be reversed; only suppressions with suppressReversible=true may be lifted by a new go")
+    (:meaning "Safety invariant for content suppression"))
+
+  (class :tomoshibi-evangelism-actor/SuppressRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tomoshibi-evangelism-actor/DomainGovernedArtifact])
+    (:primary-key :tomoshibi-evangelism-actor/suppressId)
+    (:required [:tomoshibi-evangelism-actor/suppressId :tomoshibi-evangelism-actor/suppressedContentId :tomoshibi-evangelism-actor/suppressReason :tomoshibi-evangelism-actor/suppressTimestamp :tomoshibi-evangelism-actor/suppressReversible])
+    (:invariant "WitnessJournal entries are append-only; no existing journal entry may be modified or deleted, and journalSequence must be strictly monotonic")
+    (:meaning "Audit trail invariant for the witness journal"))
+
+  (class :tomoshibi-evangelism-actor/LeashCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:tomoshibi-evangelism-actor/DomainGovernedArtifact])
+    (:primary-key :tomoshibi-evangelism-actor/leashId)
+    (:required [:tomoshibi-evangelism-actor/leashId :tomoshibi-evangelism-actor/actorDid :tomoshibi-evangelism-actor/leashMinted :tomoshibi-evangelism-actor/leashVerified :tomoshibi-evangelism-actor/mintTimestamp :tomoshibi-evangelism-actor/expiryTimestamp :tomoshibi-evangelism-actor/contentId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A cryptographic leash credential used by the tomoshibi actor to attest its authority for publishing gated invitational content, signed via attest_sign and verified via verify_leash"))
+
+  (relation :tomoshibi-evangelism-actor/gatedByEvangelismGate
+    (:from :tomoshibi-evangelism-actor/InvitationalContent)
+    (:to :tomoshibi-evangelism-actor/EvangelismGate)
+    (:foreign-key :tomoshibi-evangelism-actor/contentId))
+
+  (relation :tomoshibi-evangelism-actor/decidedByGovernor
+    (:from :tomoshibi-evangelism-actor/InvitationalContent)
+    (:to :tomoshibi-evangelism-actor/GovernorDecision)
+    (:foreign-key :tomoshibi-evangelism-actor/contentId))
+
+  (relation :tomoshibi-evangelism-actor/journalizedInWitness
+    (:from :tomoshibi-evangelism-actor/GovernorDecision)
+    (:to :tomoshibi-evangelism-actor/WitnessJournal)
+    (:foreign-key :tomoshibi-evangelism-actor/decisionId))
+
+  (relation :tomoshibi-evangelism-actor/suppressesContent
+    (:from :tomoshibi-evangelism-actor/SuppressRecord)
+    (:to :tomoshibi-evangelism-actor/InvitationalContent)
+    (:foreign-key :tomoshibi-evangelism-actor/suppressId))
+
+  (relation :tomoshibi-evangelism-actor/authorizedByLeash
+    (:from :tomoshibi-evangelism-actor/InvitationalContent)
+    (:to :tomoshibi-evangelism-actor/LeashCredential)
+    (:foreign-key :tomoshibi-evangelism-actor/contentId))
+
+  (action :tomoshibi-evangelism-actor/propose-invitational-content
+    (:target :tomoshibi-evangelism-actor/InvitationalContent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new invitational content artifact in draft status, initiating the evangelism gate evaluation pipeline."))
+
+  (action :tomoshibi-evangelism-actor/evaluate-evangelism-gate
+    (:target :tomoshibi-evangelism-actor/EvangelismGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result."))
+
+  (action :tomoshibi-evangelism-actor/record-governor-decision
+    (:target :tomoshibi-evangelism-actor/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance."))
+
+  (action :tomoshibi-evangelism-actor/suppress-invitational-content
+    (:target :tomoshibi-evangelism-actor/SuppressRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery."))
+
+  (action :tomoshibi-evangelism-actor/mint-leash-credential
+    (:target :tomoshibi-evangelism-actor/LeashCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content."))
+
+  (action :tomoshibi-evangelism-actor/publish-gated-content
+    (:target :tomoshibi-evangelism-actor/InvitationalContent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential."))
+
+)
