@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tomoshibi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTomoshibi",
+  "ontologySha256": "c72323a9e4dcdc948c8deaf779b869edd147917db4cd876b0ffabfdc7b6d500c",
+  "ontologyMetadataSha256": "9049c65065ba3bb884d8228c990afecc89dfad0c8fb038dacbe45e23444784fb",
+  "sdkTreeSha256": "312c28d016b2e5e62faf80bcea13302e81d1a014a087345db0ca691e9b79a2ee",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8cccb81e2f22d41479744338829c608c88e9c56d1169b99f13af99b980f56032"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "412a4a86a313a3729b8dc55e37f1ec0b8782ac50970f51d37ccfe3892d1c215f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "594f07eef2e79793abe9997917e754a99b46ca76e09168cb625bbf080e0dd22c"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateEvangelismGate.ts",
+      "sha256": "19672cb9a5bf2c12b84b67d0c63ba6870dfd9e561879de891559fd1b1c689e14"
+    },
+    {
+      "path": "sdk/ontology/actions/mintLeashCredential.ts",
+      "sha256": "2050af4278c241edb7353026d68754aa8b3d9e33aca4e438132ac9fc4b981b62"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeInvitationalContent.ts",
+      "sha256": "cdc866d2ce53b2d3b52b4f2efba2e26e3d35f2dd5633ce13817b326c45015b47"
+    },
+    {
+      "path": "sdk/ontology/actions/publishGatedContent.ts",
+      "sha256": "9df0e93acf6e15fd2644ffcffee15e7379272ff9974117c3fbb095324031f0c9"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "ea3b9fd80b7921ac44946e8c4d8d0fda6a6cf4e356ad6799195decf97339d926"
+    },
+    {
+      "path": "sdk/ontology/actions/suppressInvitationalContent.ts",
+      "sha256": "0fc0ede3f3029115b8d262193a5c9f3c7533c8befeb2c7653863581eb0bcb043"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e188b81313f63adf3487ae4c0449f522f53ef8024cea12a0ad44c1de433c0948"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a4b6be1ea1885b1c0330007b127eb9261775bdfc94d2731a94fa8f21181e5993"
+    },
+    {
+      "path": "sdk/ontology/objects/EvangelismGate.ts",
+      "sha256": "968007ed9b6b92ad834ce6d915d7de27ae959eafeca0cb37aa1263105ae0c0a5"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "1ce8ed666f634dda51944a47b8eef99ecc3e0fbbfbdd24ad788cf3cf53c07906"
+    },
+    {
+      "path": "sdk/ontology/objects/InvitationalContent.ts",
+      "sha256": "edca22609c01d7763aa4bbd6f5788a927270ca9b73852524a46f5a14a20c3263"
+    },
+    {
+      "path": "sdk/ontology/objects/LeashCredential.ts",
+      "sha256": "71a869e1bc1a81a0a56b554f3dad8d6e4d719a71f65e0845c9a03e01ccf7b162"
+    },
+    {
+      "path": "sdk/ontology/objects/SuppressRecord.ts",
+      "sha256": "5ebdbbb6f0e777623159e9a0c4304ad310b35a9e6cea41d753cd378577e85447"
+    },
+    {
+      "path": "sdk/ontology/objects/WitnessJournal.ts",
+      "sha256": "d20220894596c5d3b3e54fdb482ac7eeba63ab60a1ed70a5b94debc02757ca42"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
