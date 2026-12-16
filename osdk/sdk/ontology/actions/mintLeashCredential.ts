@@ -11,14 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace mintLeashCredential {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorDid: {
-      displayName: 'ActorDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    contentId: {
-      displayName: 'ContentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -28,6 +22,24 @@ export namespace mintLeashCredential {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    credentialId: {
+      displayName: 'CredentialId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    credentialScope: {
+      displayName: 'CredentialScope';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    decisionId: {
+      displayName: 'DecisionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,10 +53,10 @@ export namespace mintLeashCredential {
       nullable: false;
       type: 'string';
     };
-    expiryTimestamp: {
-      displayName: 'ExpiryTimestamp';
+    expiresAt: {
+      displayName: 'ExpiresAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -53,29 +65,29 @@ export namespace mintLeashCredential {
       nullable: false;
       type: 'string';
     };
-    leashId: {
-      displayName: 'LeashId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    leashMinted: {
-      displayName: 'LeashMinted';
+    isRevoked: {
+      displayName: 'IsRevoked';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    leashVerified: {
-      displayName: 'LeashVerified';
+    mintedAt: {
+      displayName: 'MintedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    mintTimestamp: {
-      displayName: 'MintTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace mintLeashCredential {
   };
 
   /**
-   * Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content.
+   * Mints a time-bounded credential binding an approved governor decision to a specific invitational content artifact for controlled publication.
    */
   export interface Params {
-    readonly actorDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly contentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly credentialId: ActionParam.PrimitiveType<'string'>;
+
+    readonly credentialScope?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly decisionId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly expiresAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly leashId: ActionParam.PrimitiveType<'string'>;
+    readonly isRevoked: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly leashMinted: ActionParam.PrimitiveType<'boolean'>;
+    readonly mintedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly leashVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly mintTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace mintLeashCredential {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content.
+     * Mints a time-bounded credential binding an approved governor decision to a specific invitational content artifact for controlled publication.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: mintLeashCredential.Params,
@@ -140,30 +156,32 @@ export namespace mintLeashCredential {
 }
 
 /**
- * Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content.
+ * Mints a time-bounded credential binding an approved governor decision to a specific invitational content artifact for controlled publication.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorDid
- * @param {ActionParam.PrimitiveType<"string">} [contentId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} credentialId
+ * @param {ActionParam.PrimitiveType<"string">} [credentialScope]
+ * @param {ActionParam.PrimitiveType<"string">} [decisionId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiryTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} expiresAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} leashId
- * @param {ActionParam.PrimitiveType<"boolean">} leashMinted
- * @param {ActionParam.PrimitiveType<"boolean">} leashVerified
- * @param {ActionParam.PrimitiveType<"timestamp">} [mintTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} isRevoked
+ * @param {ActionParam.PrimitiveType<"timestamp">} mintedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface mintLeashCredential extends ActionDefinition<mintLeashCredential.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'mintLeashCredential';
-    description: 'Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content.';
+    description: 'Mints a time-bounded credential binding an approved governor decision to a specific invitational content artifact for controlled publication.';
     displayName: 'Mint Leash Credential';
     modifiedEntities: {
       LeashCredential: {

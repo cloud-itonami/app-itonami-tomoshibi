@@ -15,25 +15,47 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SuppressRecord {
+export namespace SuppressionRecord {
   export type PropertyKeys =
+    | 'affectedRecipientCount'
+    | 'canonicalTargetId'
+    | 'contentId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'suppressedContentId'
-    | 'suppressId'
-    | 'suppressReason'
-    | 'suppressReversible'
-    | 'suppressTimestamp'
+    | 'isPermanent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'suppressedAt'
+    | 'suppressionId'
+    | 'suppressionReason'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly suppressedContent: InvitationalContent.ObjectSet;
+    readonly suppressedContent: $SingleLinkAccessor<InvitationalContent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AffectedRecipientCount'
+     */
+    readonly affectedRecipientCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentId'
+     */
+    readonly contentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +83,39 @@ export namespace SuppressRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SuppressedContentId'
+     *   display name: 'IsPermanent'
      */
-    readonly suppressedContentId: $PropType['string'] | undefined;
+    readonly isPermanent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuppressId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly suppressId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuppressReason'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly suppressReason: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuppressReversible'
+     *   display name: 'SuppressedAt'
      */
-    readonly suppressReversible: $PropType['boolean'] | undefined;
+    readonly suppressedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuppressTimestamp'
+     *   display name: 'SuppressionId'
      */
-    readonly suppressTimestamp: $PropType['timestamp'] | undefined;
+    readonly suppressionId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuppressionReason'
+     */
+    readonly suppressionReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +131,35 @@ export namespace SuppressRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SuppressRecord, SuppressRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<SuppressionRecord, SuppressionRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SuppressRecord.Props = keyof SuppressRecord.Props,
-  > = $Osdk.Instance<SuppressRecord, OPTIONS, K>;
+    K extends keyof SuppressionRecord.Props = keyof SuppressionRecord.Props,
+  > = $Osdk.Instance<SuppressionRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SuppressRecord.Props = keyof SuppressRecord.Props,
+    K extends keyof SuppressionRecord.Props = keyof SuppressionRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SuppressRecord extends $ObjectTypeDefinition {
+export interface SuppressionRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SuppressRecord';
-  primaryKeyApiName: 'suppressId';
+  apiName: 'SuppressionRecord';
+  primaryKeyApiName: 'suppressionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SuppressRecord.ObjectSet;
-    props: SuppressRecord.Props;
-    linksType: SuppressRecord.Links;
-    strictProps: SuppressRecord.StrictProps;
-    requiredProps: 'suppressId';
-    apiName: 'SuppressRecord';
-    description: 'A record of content that has been suppressed from publication, either by the suppress module or by an opt-out signal, ensuring non-coercive delivery per the Active Evangelism Doctr';
-    displayName: 'Suppress Record';
+    objectSet: SuppressionRecord.ObjectSet;
+    props: SuppressionRecord.Props;
+    linksType: SuppressionRecord.Links;
+    strictProps: SuppressionRecord.StrictProps;
+    requiredProps: 'suppressionId';
+    apiName: 'SuppressionRecord';
+    description: 'A record of invitational content that was suppressed before or after publication, enforcing opt-out and doctrine compliance.';
+    displayName: 'Suppression Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,36 @@ export interface SuppressRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      suppressedContent: $ObjectMetadata.Link<InvitationalContent, true>;
+      suppressedContent: $ObjectMetadata.Link<InvitationalContent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'suppressId';
+    primaryKeyApiName: 'suppressionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AffectedRecipientCount'
+       */
+      affectedRecipientCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentId'
+       */
+      contentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +224,39 @@ export interface SuppressRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SuppressedContentId'
+       *   display name: 'IsPermanent'
        */
-      suppressedContentId: $PropertyDef<'string', 'nullable', 'single'>;
+      isPermanent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuppressId'
+       *   display name: 'OntologyVerificationState'
        */
-      suppressId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuppressReason'
+       *   display name: 'RepositoryAnchorId'
        */
-      suppressReason: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuppressReversible'
+       *   display name: 'SuppressedAt'
        */
-      suppressReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      suppressedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuppressTimestamp'
+       *   display name: 'SuppressionId'
        */
-      suppressTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      suppressionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuppressionReason'
+       */
+      suppressionReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +270,21 @@ export interface SuppressRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SuppressRecord';
+    rid: 'ri.SuppressionRecord';
     status: 'ACTIVE';
-    titleProperty: 'suppressId';
+    titleProperty: 'suppressionId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SuppressRecord = {
+export const SuppressionRecord = {
   type: 'object',
-  apiName: 'SuppressRecord',
+  apiName: 'SuppressionRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'suppressId',
+  primaryKeyApiName: 'suppressionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SuppressRecord',
+    rid: 'ri.SuppressionRecord',
   },
-} satisfies SuppressRecord & { internalDoNotUseMetadata: { rid: string } } as SuppressRecord;
+} satisfies SuppressionRecord & { internalDoNotUseMetadata: { rid: string } } as SuppressionRecord;

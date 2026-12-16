@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace suppressInvitationalContent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    affectedRecipientCount: {
+      displayName: 'AffectedRecipientCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentId: {
+      displayName: 'ContentId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,35 +53,41 @@ export namespace suppressInvitationalContent {
       nullable: false;
       type: 'string';
     };
-    suppressedContentId: {
-      displayName: 'SuppressedContentId';
+    isPermanent: {
+      displayName: 'IsPermanent';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    suppressId: {
-      displayName: 'SuppressId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    suppressReason: {
-      displayName: 'SuppressReason';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    suppressReversible: {
-      displayName: 'SuppressReversible';
-      multiplicity: false;
-      nullable: true;
       type: 'boolean';
     };
-    suppressTimestamp: {
-      displayName: 'SuppressTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    suppressedAt: {
+      displayName: 'SuppressedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    suppressionId: {
+      displayName: 'SuppressionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    suppressionReason: {
+      displayName: 'SuppressionReason';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,15 @@ export namespace suppressInvitationalContent {
   };
 
   /**
-   * Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery.
+   * Suppresses an invitational content artifact, creating a suppression record with reason and permanence classification.
    */
   export interface Params {
+    readonly affectedRecipientCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +121,17 @@ export namespace suppressInvitationalContent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly suppressedContentId: ActionParam.PrimitiveType<'string'>;
+    readonly isPermanent: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly suppressId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly suppressReason: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly suppressReversible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly suppressedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly suppressTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly suppressionId: ActionParam.PrimitiveType<'string'>;
+
+    readonly suppressionReason: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace suppressInvitationalContent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery.
+     * Suppresses an invitational content artifact, creating a suppression record with reason and permanence classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: suppressInvitationalContent.Params,
@@ -124,31 +156,35 @@ export namespace suppressInvitationalContent {
 }
 
 /**
- * Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery.
+ * Suppresses an invitational content artifact, creating a suppression record with reason and permanence classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [affectedRecipientCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} suppressedContentId
- * @param {ActionParam.PrimitiveType<"string">} suppressId
- * @param {ActionParam.PrimitiveType<"string">} suppressReason
- * @param {ActionParam.PrimitiveType<"boolean">} [suppressReversible]
- * @param {ActionParam.PrimitiveType<"timestamp">} suppressTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} isPermanent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} suppressedAt
+ * @param {ActionParam.PrimitiveType<"string">} suppressionId
+ * @param {ActionParam.PrimitiveType<"string">} suppressionReason
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface suppressInvitationalContent extends ActionDefinition<suppressInvitationalContent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'suppressInvitationalContent';
-    description: 'Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery.';
+    description: 'Suppresses an invitational content artifact, creating a suppression record with reason and permanence classification.';
     displayName: 'Suppress Invitational Content';
     modifiedEntities: {
-      SuppressRecord: {
+      SuppressionRecord: {
         created: true;
         modified: false;
       };

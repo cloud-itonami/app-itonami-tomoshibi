@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateEvangelismGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aggregateFirstEnforced: {
-      displayName: 'AggregateFirstEnforced';
+    aggregateThreshold: {
+      displayName: 'AggregateThreshold';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coercionCheckPassed: {
+      displayName: 'CoercionCheckPassed';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
     contentId: {
@@ -47,35 +59,41 @@ export namespace evaluateEvangelismGate {
       nullable: false;
       type: 'string';
     };
+    gateStatus: {
+      displayName: 'GateStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastScanTimestamp: {
-      displayName: 'LastScanTimestamp';
+    lastEvaluatedAt: {
+      displayName: 'LastEvaluatedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    nonCoerciveVerified: {
-      displayName: 'NonCoerciveVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetListCheckPassed: {
+      displayName: 'TargetListCheckPassed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
-    };
-    optOutRespected: {
-      displayName: 'OptOutRespected';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    scannerVersion: {
-      displayName: 'ScannerVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,14 @@ export namespace evaluateEvangelismGate {
   };
 
   /**
-   * Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result.
+   * Runs the kotodama.organism.sensors.evangelism-gate scanner against a proposed invitational content artifact and updates gate status.
    */
   export interface Params {
-    readonly aggregateFirstEnforced: ActionParam.PrimitiveType<'boolean'>;
+    readonly aggregateThreshold: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coercionCheckPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly contentId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -107,15 +129,17 @@ export namespace evaluateEvangelismGate {
 
     readonly gateId: ActionParam.PrimitiveType<'string'>;
 
+    readonly gateStatus: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastScanTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastEvaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly nonCoerciveVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly optOutRespected: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scannerVersion: ActionParam.PrimitiveType<'string'>;
+    readonly targetListCheckPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace evaluateEvangelismGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result.
+     * Runs the kotodama.organism.sensors.evangelism-gate scanner against a proposed invitational content artifact and updates gate status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateEvangelismGate.Params,
@@ -140,30 +164,33 @@ export namespace evaluateEvangelismGate {
 }
 
 /**
- * Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result.
+ * Runs the kotodama.organism.sensors.evangelism-gate scanner against a proposed invitational content artifact and updates gate status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} aggregateFirstEnforced
+ * @param {ActionParam.PrimitiveType<"integer">} aggregateThreshold
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [coercionCheckPassed]
  * @param {ActionParam.PrimitiveType<"string">} [contentId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} gateId
+ * @param {ActionParam.PrimitiveType<"string">} gateStatus
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastScanTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [nonCoerciveVerified]
- * @param {ActionParam.PrimitiveType<"boolean">} optOutRespected
- * @param {ActionParam.PrimitiveType<"string">} scannerVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastEvaluatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [targetListCheckPassed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateEvangelismGate extends ActionDefinition<evaluateEvangelismGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateEvangelismGate';
-    description: 'Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result.';
+    description: 'Runs the kotodama.organism.sensors.evangelism-gate scanner against a proposed invitational content artifact and updates gate status.';
     displayName: 'Evaluate Evangelism Gate';
     modifiedEntities: {
       EvangelismGate: {

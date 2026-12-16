@@ -13,11 +13,13 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   EvangelismGate,
+  RepositoryAnchor,
   GovernorDecision,
   InvitationalContent,
   LeashCredential,
-  SuppressRecord,
-  WitnessJournal,
+  SekaiShushuDomain,
+  PublicationRecord,
+  SuppressionRecord,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
