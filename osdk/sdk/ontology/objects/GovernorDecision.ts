@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InvitationalContent } from './InvitationalContent.js';
-import type { WitnessJournal } from './WitnessJournal.js';
+import type { EvangelismGate } from './EvangelismGate.js';
+import type { LeashCredential } from './LeashCredential.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +18,53 @@ import type {
 
 export namespace GovernorDecision {
   export type PropertyKeys =
-    | 'contentId'
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
+    | 'decidedAt'
     | 'decisionId'
     | 'decisionOutcome'
-    | 'decisionTimestamp'
     | 'egressPermitted'
     | 'executionMode'
+    | 'gateId'
     | 'governanceStatus'
     | 'governorActorDid'
+    | 'ontologyVerificationState'
     | 'rationale'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governorDecisions: $SingleLinkAccessor<InvitationalContent>;
-    readonly journalEntries: WitnessJournal.ObjectSet;
+    readonly mintedCredentials: LeashCredential.ObjectSet;
+    readonly producingGate: $SingleLinkAccessor<EvangelismGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecidedAt'
+     */
+    readonly decidedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +80,6 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionTimestamp'
-     */
-    readonly decisionTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -79,6 +89,12 @@ export namespace GovernorDecision {
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateId'
+     */
+    readonly gateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +110,21 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
     strictProps: GovernorDecision.StrictProps;
     requiredProps: 'decisionId';
     apiName: 'GovernorDecision';
-    description: 'A decision record produced by the tomoshibi governor when evaluating whether to approve, hold, or reject an invitational content artifact based on gate results and doctrine complia';
+    description: 'A recorded decision by the tomoshibi governor on whether to approve or reject an invitational content artifact.';
     displayName: 'Governor Decision';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorDecisions: $ObjectMetadata.Link<InvitationalContent, false>;
-      journalEntries: $ObjectMetadata.Link<WitnessJournal, true>;
+      mintedCredentials: $ObjectMetadata.Link<LeashCredential, true>;
+      producingGate: $ObjectMetadata.Link<EvangelismGate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'decisionId';
@@ -164,15 +192,27 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentId'
+       *   display name: 'CanonicalTargetId'
        */
-      contentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecidedAt'
+       */
+      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +228,6 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionTimestamp'
-       */
-      decisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -203,6 +237,12 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateId'
+       */
+      gateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +258,21 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

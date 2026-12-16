@@ -2,9 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EvangelismGate } from './EvangelismGate.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { SuppressRecord } from './SuppressRecord.js';
-import type { LeashCredential } from './LeashCredential.js';
+import type { SuppressionRecord } from './SuppressionRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,34 +20,43 @@ import type {
 
 export namespace InvitationalContent {
   export type PropertyKeys =
-    | 'contentBody'
+    | 'bodyText'
+    | 'canonicalTargetId'
     | 'contentId'
-    | 'contentTitle'
     | 'createdAt'
-    | 'doctrineSection'
-    | 'draftTimestamp'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'publicationStatus'
-    | 'suppressId'
+    | 'isAggregateFirst'
+    | 'isNonCoercive'
+    | 'isOptOutable'
+    | 'ontologyVerificationState'
+    | 'proposedAt'
+    | 'repositoryAnchorId'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizedContent: LeashCredential.ObjectSet;
-    readonly decidedContent: GovernorDecision.ObjectSet;
-    readonly gatedContent: EvangelismGate.ObjectSet;
-    readonly suppressRecords: $SingleLinkAccessor<SuppressRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evaluatedByGates: EvangelismGate.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly suppressionRecords: SuppressionRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentBody'
+     *   display name: 'BodyText'
      */
-    readonly contentBody: $PropType['string'] | undefined;
+    readonly bodyText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,27 +66,9 @@ export namespace InvitationalContent {
     /**
      *   property status: active
      *
-     *   display name: 'ContentTitle'
-     */
-    readonly contentTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DoctrineSection'
-     */
-    readonly doctrineSection: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DraftTimestamp'
-     */
-    readonly draftTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -99,15 +90,45 @@ export namespace InvitationalContent {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationStatus'
+     *   display name: 'IsAggregateFirst'
      */
-    readonly publicationStatus: $PropType['string'] | undefined;
+    readonly isAggregateFirst: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuppressId'
+     *   display name: 'IsNonCoercive'
      */
-    readonly suppressId: $PropType['string'] | undefined;
+    readonly isNonCoercive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsOptOutable'
+     */
+    readonly isOptOutable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProposedAt'
+     */
+    readonly proposedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +171,7 @@ export interface InvitationalContent extends $ObjectTypeDefinition {
     strictProps: InvitationalContent.StrictProps;
     requiredProps: 'contentId';
     apiName: 'InvitationalContent';
-    description: "A proposed piece of digital witness content — the digital half of itonami's Active Evangelism Doctrine — that must pass the evangelism gate before publication.";
+    description: 'A digital evangelism artifact proposed by the tomoshibi actor for publication through the evangelism gate.';
     displayName: 'Invitational Content';
     icon: {
       type: 'blueprint';
@@ -159,16 +180,16 @@ export interface InvitationalContent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizedContent: $ObjectMetadata.Link<LeashCredential, true>;
-      decidedContent: $ObjectMetadata.Link<GovernorDecision, true>;
-      gatedContent: $ObjectMetadata.Link<EvangelismGate, true>;
-      suppressRecords: $ObjectMetadata.Link<SuppressRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evaluatedByGates: $ObjectMetadata.Link<EvangelismGate, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      suppressionRecords: $ObjectMetadata.Link<SuppressionRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'contentId';
@@ -177,9 +198,15 @@ export interface InvitationalContent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentBody'
+       *   display name: 'BodyText'
        */
-      contentBody: $PropertyDef<'string', 'nullable', 'single'>;
+      bodyText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,27 +216,9 @@ export interface InvitationalContent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentTitle'
-       */
-      contentTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DoctrineSection'
-       */
-      doctrineSection: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DraftTimestamp'
-       */
-      draftTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,15 +240,45 @@ export interface InvitationalContent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationStatus'
+       *   display name: 'IsAggregateFirst'
        */
-      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      isAggregateFirst: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuppressId'
+       *   display name: 'IsNonCoercive'
        */
-      suppressId: $PropertyDef<'string', 'nullable', 'single'>;
+      isNonCoercive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsOptOutable'
+       */
+      isOptOutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProposedAt'
+       */
+      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

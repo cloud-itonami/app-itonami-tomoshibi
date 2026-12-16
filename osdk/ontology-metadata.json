@@ -2,7 +2,7 @@
   "actionTypes": {
     "evaluate-evangelism-gate": {
       "apiName": "evaluate-evangelism-gate",
-      "description": "Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result.",
+      "description": "Runs the kotodama.organism.sensors.evangelism-gate scanner against a proposed invitational content artifact and updates gate status.",
       "displayName": "Evaluate Evangelism Gate",
       "operations": [
         {
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
-        "aggregateFirstEnforced": {
+        "aggregateThreshold": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AggregateThreshold",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coercionCheckPassed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "AggregateFirstEnforced",
-          "required": true,
+          "displayName": "CoercionCheckPassed",
+          "required": false,
           "typeClasses": []
         },
         "contentId": {
@@ -83,6 +101,15 @@
           "required": true,
           "typeClasses": []
         },
+        "gateStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,40 +145,40 @@
             }
           }
         },
-        "lastScanTimestamp": {
+        "lastEvaluatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastScanTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "nonCoerciveVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "NonCoerciveVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "optOutRespected": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "OptOutRespected",
+          "displayName": "LastEvaluatedAt",
           "required": true,
           "typeClasses": []
         },
-        "scannerVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScannerVersion",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetListCheckPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "TargetListCheckPassed",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +205,7 @@
     },
     "mint-leash-credential": {
       "apiName": "mint-leash-credential",
-      "description": "Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content.",
+      "description": "Mints a time-bounded credential binding an approved governor decision to a specific invitational content artifact for controlled publication.",
       "displayName": "Mint Leash Credential",
       "operations": [
         {
@@ -187,21 +214,12 @@
         }
       ],
       "parameters": {
-        "actorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "contentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContentId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -212,6 +230,33 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "credentialId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CredentialId",
+          "required": true,
+          "typeClasses": []
+        },
+        "credentialScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CredentialScope",
+          "required": false,
+          "typeClasses": []
+        },
+        "decisionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionId",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -250,13 +295,13 @@
             }
           }
         },
-        "expiryTimestamp": {
+        "expiresAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ExpiryTimestamp",
-          "required": false,
+          "displayName": "ExpiresAt",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -294,39 +339,39 @@
             }
           }
         },
-        "leashId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LeashId",
-          "required": true,
-          "typeClasses": []
-        },
-        "leashMinted": {
+        "isRevoked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "LeashMinted",
+          "displayName": "IsRevoked",
           "required": true,
           "typeClasses": []
         },
-        "leashVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "LeashVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "mintTimestamp": {
+        "mintedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "MintTimestamp",
+          "displayName": "MintedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "propose-invitational-content": {
       "apiName": "propose-invitational-content",
-      "description": "Create a new invitational content artifact in draft status, initiating the evangelism gate evaluation pipeline.",
+      "description": "Creates a new invitational content artifact proposed by the tomoshibi actor, validating aggregate-first, opt-outable, and non-coercive doctrine conditions.",
       "displayName": "Propose Invitational Content",
       "operations": [
         {
@@ -363,13 +408,22 @@
         }
       ],
       "parameters": {
-        "contentBody": {
+        "bodyText": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentBody",
+          "displayName": "BodyText",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "contentId": {
@@ -381,15 +435,6 @@
           "required": true,
           "typeClasses": []
         },
-        "contentTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContentTitle",
-          "required": true,
-          "typeClasses": []
-        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -397,24 +442,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "doctrineSection": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DoctrineSection",
-          "required": true,
-          "typeClasses": []
-        },
-        "draftTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DraftTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -488,22 +515,67 @@
             }
           }
         },
-        "publicationStatus": {
+        "isAggregateFirst": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "PublicationStatus",
+          "displayName": "IsAggregateFirst",
           "required": false,
           "typeClasses": []
         },
-        "suppressId": {
+        "isNonCoercive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsNonCoercive",
+          "required": false,
+          "typeClasses": []
+        },
+        "isOptOutable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsOptOutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SuppressId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,40 +602,22 @@
     },
     "publish-gated-content": {
       "apiName": "publish-gated-content",
-      "description": "Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential.",
+      "description": "Publishes an invitational content artifact through the authorized channel, creating an immutable publication record.",
       "displayName": "Publish Gated Content",
       "operations": [
         {
-          "objectTypeApiName": "InvitationalContent",
+          "objectTypeApiName": "PublicationRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "contentBody": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentBody",
-          "required": true,
-          "typeClasses": []
-        },
-        "contentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "contentTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ContentTitle",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -575,21 +629,12 @@
           "required": true,
           "typeClasses": []
         },
-        "doctrineSection": {
+        "credentialId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DoctrineSection",
-          "required": true,
-          "typeClasses": []
-        },
-        "draftTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DraftTimestamp",
+          "displayName": "CredentialId",
           "required": false,
           "typeClasses": []
         },
@@ -664,21 +709,57 @@
             }
           }
         },
-        "publicationStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "suppressId": {
+        "publicationChannel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SuppressId",
+          "displayName": "PublicationChannel",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "recipientCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecipientCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +787,7 @@
     },
     "record-governor-decision": {
       "apiName": "record-governor-decision",
-      "description": "Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance.",
+      "description": "Records a governor decision (APPROVED, REJECTED, or DEFERRED) on an invitational content artifact after gate evaluation.",
       "displayName": "Record Governor Decision",
       "operations": [
         {
@@ -715,12 +796,21 @@
         }
       ],
       "parameters": {
-        "contentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
           "required": false,
           "typeClasses": []
         },
@@ -730,6 +820,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decidedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecidedAt",
           "required": true,
           "typeClasses": []
         },
@@ -748,15 +847,6 @@
           },
           "description": "",
           "displayName": "DecisionOutcome",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DecisionTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -795,6 +885,15 @@
               }
             }
           }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -840,6 +939,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "rationale": {
           "dataType": {
             "type": "string"
@@ -847,6 +955,15 @@
           "description": "",
           "displayName": "Rationale",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -873,15 +990,42 @@
     },
     "suppress-invitational-content": {
       "apiName": "suppress-invitational-content",
-      "description": "Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery.",
+      "description": "Suppresses an invitational content artifact, creating a suppression record with reason and permanence classification.",
       "displayName": "Suppress Invitational Content",
       "operations": [
         {
-          "objectTypeApiName": "SuppressRecord",
+          "objectTypeApiName": "SuppressionRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "affectedRecipientCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AffectedRecipientCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -962,48 +1106,57 @@
             }
           }
         },
-        "suppressId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuppressId",
-          "required": true,
-          "typeClasses": []
-        },
-        "suppressReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SuppressReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "suppressReversible": {
+        "isPermanent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "SuppressReversible",
-          "required": false,
-          "typeClasses": []
-        },
-        "suppressTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SuppressTimestamp",
+          "displayName": "IsPermanent",
           "required": true,
           "typeClasses": []
         },
-        "suppressedContentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SuppressedContentId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "suppressedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SuppressedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "suppressionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuppressionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "suppressionReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuppressionReason",
           "required": true,
           "typeClasses": []
         },
@@ -1032,117 +1185,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tomoshibi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EvangelismGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,12 +1296,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "gateEvaluations",
+          "apiName": "evaluatingContents",
           "cardinality": "ONE",
-          "displayName": "gateEvaluations",
+          "displayName": "evaluatingContents",
           "foreignKeyPropertyApiName": "contentId",
-          "linkTypeRid": "ri.InvitationalContent.gated-by-evangelism-gate.EvangelismGate",
+          "linkTypeRid": "ri.InvitationalContent.content-evaluates-gate.EvangelismGate",
           "objectTypeApiName": "InvitationalContent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "producedDecisions",
+          "cardinality": "MANY",
+          "displayName": "producedDecisions",
+          "linkTypeRid": "ri.EvangelismGate.gate-yields-decision.GovernorDecision",
+          "objectTypeApiName": "GovernorDecision",
           "status": "ACTIVE"
         }
       ],
@@ -1164,7 +1317,7 @@
         "aliases": [],
         "apiName": "EvangelismGate",
         "datasources": [],
-        "description": "A kotodama.organism.sensors.evangelism-gate carve-out scanner instance that evaluates whether proposed invitational content satisfies the Active Evangelism Doctrine conditions (agg",
+        "description": "The carve-out scanner (kotodama.organism.sensors.evangelism-gate) that evaluates invitational content against Active Evangelism Doctrine conditions.",
         "displayName": "Evangelism Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1174,12 +1327,36 @@
         "pluralDisplayName": "",
         "primaryKey": "gateId",
         "properties": {
-          "aggregateFirstEnforced": {
+          "aggregateThreshold": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AggregateThreshold",
+            "rid": "ri.EvangelismGate.aggregateThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvangelismGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coercionCheckPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "AggregateFirstEnforced",
-            "rid": "ri.EvangelismGate.aggregateFirstEnforced",
+            "displayName": "CoercionCheckPassed",
+            "rid": "ri.EvangelismGate.coercionCheckPassed",
             "status": {
               "type": "active"
             },
@@ -1246,6 +1423,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gateStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateStatus",
+            "rid": "ri.EvangelismGate.gateStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1258,48 +1447,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastScanTimestamp": {
+          "lastEvaluatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastScanTimestamp",
-            "rid": "ri.EvangelismGate.lastScanTimestamp",
+            "displayName": "LastEvaluatedAt",
+            "rid": "ri.EvangelismGate.lastEvaluatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nonCoerciveVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "NonCoerciveVerified",
-            "rid": "ri.EvangelismGate.nonCoerciveVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "optOutRespected": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "OptOutRespected",
-            "rid": "ri.EvangelismGate.optOutRespected",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scannerVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScannerVersion",
-            "rid": "ri.EvangelismGate.scannerVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvangelismGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvangelismGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetListCheckPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "TargetListCheckPassed",
+            "rid": "ri.EvangelismGate.targetListCheckPassed",
             "status": {
               "type": "active"
             },
@@ -1340,7 +1529,7 @@
     "GovernorDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1349,20 +1538,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "governorDecisions",
+          "apiName": "producingGate",
           "cardinality": "ONE",
-          "displayName": "governorDecisions",
-          "foreignKeyPropertyApiName": "contentId",
-          "linkTypeRid": "ri.InvitationalContent.decided-by-governor.GovernorDecision",
-          "objectTypeApiName": "InvitationalContent",
+          "displayName": "producingGate",
+          "foreignKeyPropertyApiName": "gateId",
+          "linkTypeRid": "ri.EvangelismGate.gate-yields-decision.GovernorDecision",
+          "objectTypeApiName": "EvangelismGate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "journalEntries",
+          "apiName": "mintedCredentials",
           "cardinality": "MANY",
-          "displayName": "journalEntries",
-          "linkTypeRid": "ri.GovernorDecision.journalized-in-witness.WitnessJournal",
-          "objectTypeApiName": "WitnessJournal",
+          "displayName": "mintedCredentials",
+          "linkTypeRid": "ri.GovernorDecision.decision-mints-credential.LeashCredential",
+          "objectTypeApiName": "LeashCredential",
           "status": "ACTIVE"
         }
       ],
@@ -1370,7 +1559,7 @@
         "aliases": [],
         "apiName": "GovernorDecision",
         "datasources": [],
-        "description": "A decision record produced by the tomoshibi governor when evaluating whether to approve, hold, or reject an invitational content artifact based on gate results and doctrine complia",
+        "description": "A recorded decision by the tomoshibi governor on whether to approve or reject an invitational content artifact.",
         "displayName": "Governor Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1380,12 +1569,24 @@
         "pluralDisplayName": "",
         "primaryKey": "decisionId",
         "properties": {
-          "contentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentId",
-            "rid": "ri.GovernorDecision.contentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorDecision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.GovernorDecision.confidenceScore",
             "status": {
               "type": "active"
             },
@@ -1398,6 +1599,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.GovernorDecision.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decidedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DecidedAt",
+            "rid": "ri.GovernorDecision.decidedAt",
             "status": {
               "type": "active"
             },
@@ -1428,18 +1641,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DecisionTimestamp",
-            "rid": "ri.GovernorDecision.decisionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1458,6 +1659,18 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.GovernorDecision.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.GovernorDecision.gateId",
             "status": {
               "type": "active"
             },
@@ -1488,12 +1701,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorDecision.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rationale": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Rationale",
             "rid": "ri.GovernorDecision.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorDecision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1534,7 +1771,7 @@
     "InvitationalContent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1543,36 +1780,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "gatedContent",
+          "apiName": "evaluatedByGates",
           "cardinality": "MANY",
-          "displayName": "gatedContent",
-          "linkTypeRid": "ri.InvitationalContent.gated-by-evangelism-gate.EvangelismGate",
+          "displayName": "evaluatedByGates",
+          "linkTypeRid": "ri.InvitationalContent.content-evaluates-gate.EvangelismGate",
           "objectTypeApiName": "EvangelismGate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "decidedContent",
+          "apiName": "suppressionRecords",
           "cardinality": "MANY",
-          "displayName": "decidedContent",
-          "linkTypeRid": "ri.InvitationalContent.decided-by-governor.GovernorDecision",
-          "objectTypeApiName": "GovernorDecision",
+          "displayName": "suppressionRecords",
+          "linkTypeRid": "ri.InvitationalContent.content-subject-to-suppression.SuppressionRecord",
+          "objectTypeApiName": "SuppressionRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "suppressRecords",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "suppressRecords",
-          "foreignKeyPropertyApiName": "suppressId",
-          "linkTypeRid": "ri.SuppressRecord.suppresses-content.InvitationalContent",
-          "objectTypeApiName": "SuppressRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tomoshibi-evangelism-to-repository-anchor.InvitationalContent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "authorizedContent",
-          "cardinality": "MANY",
-          "displayName": "authorizedContent",
-          "linkTypeRid": "ri.InvitationalContent.authorized-by-leash.LeashCredential",
-          "objectTypeApiName": "LeashCredential",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tomoshibi-evangelism-to-canonical-parent.InvitationalContent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1580,7 +1818,7 @@
         "aliases": [],
         "apiName": "InvitationalContent",
         "datasources": [],
-        "description": "A proposed piece of digital witness content — the digital half of itonami's Active Evangelism Doctrine — that must pass the evangelism gate before publication.",
+        "description": "A digital evangelism artifact proposed by the tomoshibi actor for publication through the evangelism gate.",
         "displayName": "Invitational Content",
         "icon": {
           "color": "#2D72D2",
@@ -1590,12 +1828,24 @@
         "pluralDisplayName": "",
         "primaryKey": "contentId",
         "properties": {
-          "contentBody": {
+          "bodyText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentBody",
-            "rid": "ri.InvitationalContent.contentBody",
+            "displayName": "BodyText",
+            "rid": "ri.InvitationalContent.bodyText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InvitationalContent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1614,48 +1864,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ContentTitle",
-            "rid": "ri.InvitationalContent.contentTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.InvitationalContent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "doctrineSection": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DoctrineSection",
-            "rid": "ri.InvitationalContent.doctrineSection",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "draftTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DraftTimestamp",
-            "rid": "ri.InvitationalContent.draftTimestamp",
             "status": {
               "type": "active"
             },
@@ -1698,24 +1912,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationStatus": {
+          "isAggregateFirst": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PublicationStatus",
-            "rid": "ri.InvitationalContent.publicationStatus",
+            "displayName": "IsAggregateFirst",
+            "rid": "ri.InvitationalContent.isAggregateFirst",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "suppressId": {
+          "isNonCoercive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsNonCoercive",
+            "rid": "ri.InvitationalContent.isNonCoercive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isOptOutable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsOptOutable",
+            "rid": "ri.InvitationalContent.isOptOutable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SuppressId",
-            "rid": "ri.InvitationalContent.suppressId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InvitationalContent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedAt",
+            "rid": "ri.InvitationalContent.proposedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InvitationalContent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.InvitationalContent.title",
             "status": {
               "type": "active"
             },
@@ -1756,7 +2030,7 @@
     "LeashCredential": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1765,12 +2039,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "authorizingLeashes",
+          "apiName": "mintingDecision",
           "cardinality": "ONE",
-          "displayName": "authorizingLeashes",
-          "foreignKeyPropertyApiName": "contentId",
-          "linkTypeRid": "ri.InvitationalContent.authorized-by-leash.LeashCredential",
-          "objectTypeApiName": "InvitationalContent",
+          "displayName": "mintingDecision",
+          "foreignKeyPropertyApiName": "decisionId",
+          "linkTypeRid": "ri.GovernorDecision.decision-mints-credential.LeashCredential",
+          "objectTypeApiName": "GovernorDecision",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "authorizedPublications",
+          "cardinality": "MANY",
+          "displayName": "authorizedPublications",
+          "linkTypeRid": "ri.LeashCredential.credential-authorizes-publication.PublicationRecord",
+          "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1778,7 +2060,7 @@
         "aliases": [],
         "apiName": "LeashCredential",
         "datasources": [],
-        "description": "A cryptographic leash credential used by the tomoshibi actor to attest its authority for publishing gated invitational content, signed via attest_sign and verified via verify_leash",
+        "description": "A minted credential that binds a governor decision to a specific invitational content artifact for controlled publication.",
         "displayName": "Leash Credential",
         "icon": {
           "color": "#2D72D2",
@@ -1786,26 +2068,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "leashId",
+        "primaryKey": "credentialId",
         "properties": {
-          "actorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.LeashCredential.actorDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ContentId",
-            "rid": "ri.LeashCredential.contentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LeashCredential.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1818,6 +2088,42 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.LeashCredential.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CredentialId",
+            "rid": "ri.LeashCredential.credentialId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CredentialScope",
+            "rid": "ri.LeashCredential.credentialScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionId",
+            "rid": "ri.LeashCredential.decisionId",
             "status": {
               "type": "active"
             },
@@ -1848,12 +2154,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiryTimestamp": {
+          "expiresAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ExpiryTimestamp",
-            "rid": "ri.LeashCredential.expiryTimestamp",
+            "displayName": "ExpiresAt",
+            "rid": "ri.LeashCredential.expiresAt",
             "status": {
               "type": "active"
             },
@@ -1872,48 +2178,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leashId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LeashId",
-            "rid": "ri.LeashCredential.leashId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "leashMinted": {
+          "isRevoked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "LeashMinted",
-            "rid": "ri.LeashCredential.leashMinted",
+            "displayName": "IsRevoked",
+            "rid": "ri.LeashCredential.isRevoked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leashVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "LeashVerified",
-            "rid": "ri.LeashCredential.leashVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mintTimestamp": {
+          "mintedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "MintTimestamp",
-            "rid": "ri.LeashCredential.mintTimestamp",
+            "displayName": "MintedAt",
+            "rid": "ri.LeashCredential.mintedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LeashCredential.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LeashCredential.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1947,14 +2253,224 @@
         },
         "rid": "ri.LeashCredential",
         "status": "ACTIVE",
-        "titleProperty": "leashId"
+        "titleProperty": "credentialId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SuppressRecord": {
+    "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "authorizingCredential",
+          "cardinality": "ONE",
+          "displayName": "authorizingCredential",
+          "foreignKeyPropertyApiName": "credentialId",
+          "linkTypeRid": "ri.LeashCredential.credential-authorizes-publication.PublicationRecord",
+          "objectTypeApiName": "LeashCredential",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PublicationRecord",
+        "datasources": [],
+        "description": "An immutable record of a gated invitational content artifact that was published through the tomoshibi actor.",
+        "displayName": "Publication Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "publicationId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PublicationRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CredentialId",
+            "rid": "ri.PublicationRecord.credentialId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PublicationRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PublicationRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PublicationRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationChannel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationChannel",
+            "rid": "ri.PublicationRecord.publicationChannel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationId",
+            "rid": "ri.PublicationRecord.publicationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.PublicationRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RecipientCount",
+            "rid": "ri.PublicationRecord.recipientCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PublicationRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PublicationRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PublicationRecord",
+        "status": "ACTIVE",
+        "titleProperty": "publicationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SuppressionRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1964,33 +2480,70 @@
       "linkTypes": [
         {
           "apiName": "suppressedContent",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "suppressedContent",
-          "linkTypeRid": "ri.SuppressRecord.suppresses-content.InvitationalContent",
+          "foreignKeyPropertyApiName": "contentId",
+          "linkTypeRid": "ri.InvitationalContent.content-subject-to-suppression.SuppressionRecord",
           "objectTypeApiName": "InvitationalContent",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SuppressRecord",
+        "apiName": "SuppressionRecord",
         "datasources": [],
-        "description": "A record of content that has been suppressed from publication, either by the suppress module or by an opt-out signal, ensuring non-coercive delivery per the Active Evangelism Doctr",
-        "displayName": "Suppress Record",
+        "description": "A record of invitational content that was suppressed before or after publication, enforcing opt-out and doctrine compliance.",
+        "displayName": "Suppression Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "suppressId",
+        "primaryKey": "suppressionId",
         "properties": {
+          "affectedRecipientCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AffectedRecipientCount",
+            "rid": "ri.SuppressionRecord.affectedRecipientCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuppressionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentId",
+            "rid": "ri.SuppressionRecord.contentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SuppressRecord.createdAt",
+            "rid": "ri.SuppressionRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -2002,7 +2555,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SuppressRecord.egressPermitted",
+            "rid": "ri.SuppressionRecord.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2014,7 +2567,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SuppressRecord.executionMode",
+            "rid": "ri.SuppressionRecord.executionMode",
             "status": {
               "type": "active"
             },
@@ -2026,67 +2579,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SuppressRecord.governanceStatus",
+            "rid": "ri.SuppressionRecord.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "suppressId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SuppressId",
-            "rid": "ri.SuppressRecord.suppressId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suppressReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SuppressReason",
-            "rid": "ri.SuppressRecord.suppressReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suppressReversible": {
+          "isPermanent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "SuppressReversible",
-            "rid": "ri.SuppressRecord.suppressReversible",
+            "displayName": "IsPermanent",
+            "rid": "ri.SuppressionRecord.isPermanent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "suppressTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SuppressTimestamp",
-            "rid": "ri.SuppressRecord.suppressTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "suppressedContentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SuppressedContentId",
-            "rid": "ri.SuppressRecord.suppressedContentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuppressionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuppressionRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suppressedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SuppressedAt",
+            "rid": "ri.SuppressionRecord.suppressedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suppressionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuppressionId",
+            "rid": "ri.SuppressionRecord.suppressionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suppressionReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuppressionReason",
+            "rid": "ri.SuppressionRecord.suppressionReason",
             "status": {
               "type": "active"
             },
@@ -2098,7 +2663,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SuppressRecord.updatedAt",
+            "rid": "ri.SuppressionRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2110,7 +2675,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SuppressRecord.validationDigest",
+            "rid": "ri.SuppressionRecord.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2118,185 +2683,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SuppressRecord",
+        "rid": "ri.SuppressionRecord",
         "status": "ACTIVE",
-        "titleProperty": "suppressId"
+        "titleProperty": "suppressionId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "WitnessJournal": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "journalizedDecision",
-          "cardinality": "ONE",
-          "displayName": "journalizedDecision",
-          "foreignKeyPropertyApiName": "decisionId",
-          "linkTypeRid": "ri.GovernorDecision.journalized-in-witness.WitnessJournal",
-          "objectTypeApiName": "GovernorDecision",
+          "apiName": "tomoshibiEvangelismGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tomoshibiEvangelismGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tomoshibi-evangelism-to-repository-anchor.InvitationalContent",
+          "objectTypeApiName": "InvitationalContent",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "WitnessJournal",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "An append-only journal entry recording events in the tomoshibi actor lifecycle — content proposals, gate evaluations, governor decisions, and publications.",
-        "displayName": "Witness Journal",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "journalEntryId",
+        "primaryKey": "repoId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.WitnessJournal.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "decisionId": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DecisionId",
-            "rid": "ri.WitnessJournal.decisionId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.WitnessJournal.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventPayload": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventPayload",
-            "rid": "ri.WitnessJournal.eventPayload",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EventTimestamp",
-            "rid": "ri.WitnessJournal.eventTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventType": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventType",
-            "rid": "ri.WitnessJournal.eventType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.WitnessJournal.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.WitnessJournal.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "journalEntryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "JournalEntryId",
-            "rid": "ri.WitnessJournal.journalEntryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "journalSequence": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "JournalSequence",
-            "rid": "ri.WitnessJournal.journalSequence",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.WitnessJournal.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.WitnessJournal.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2304,59 +2752,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.WitnessJournal",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "journalEntryId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tomoshibiEvangelismDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tomoshibiEvangelismDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tomoshibi-evangelism-to-canonical-parent.InvitationalContent",
+          "objectTypeApiName": "InvitationalContent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTomoshibi",
-    "description": "Ontology for the tomoshibi (灯) actor — the invitational evangelism publication actor that proposes, gates, and publishes non-coercive witness content through the kotodama evangelism-gate sensor.",
-    "displayName": "Tomoshibi Lamp Ontology",
+    "description": "Governed ontology for the tomoshibi actor's invitational content lifecycle — proposing, gating, publishing, and suppressing digital evangelism artifacts under the itonami Active Evangelism Doctrine.",
+    "displayName": "Tomoshibi Invitational Evangelism Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tomoshibi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

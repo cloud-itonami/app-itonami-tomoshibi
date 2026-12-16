@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InvitationalContent } from './InvitationalContent.js';
+import type { GovernorDecision } from './GovernorDecision.js';
+import type { PublicationRecord } from './PublicationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,58 @@ import type {
 
 export namespace LeashCredential {
   export type PropertyKeys =
-    | 'actorDid'
-    | 'contentId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'credentialId'
+    | 'credentialScope'
+    | 'decisionId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryTimestamp'
+    | 'expiresAt'
     | 'governanceStatus'
-    | 'leashId'
-    | 'leashMinted'
-    | 'leashVerified'
-    | 'mintTimestamp'
+    | 'isRevoked'
+    | 'mintedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingLeashes: $SingleLinkAccessor<InvitationalContent>;
+    readonly authorizedPublications: PublicationRecord.ObjectSet;
+    readonly mintingDecision: $SingleLinkAccessor<GovernorDecision>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContentId'
-     */
-    readonly contentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CredentialId'
+     */
+    readonly credentialId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'CredentialScope'
+     */
+    readonly credentialScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecisionId'
+     */
+    readonly decisionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +85,9 @@ export namespace LeashCredential {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryTimestamp'
+     *   display name: 'ExpiresAt'
      */
-    readonly expiryTimestamp: $PropType['timestamp'] | undefined;
+    readonly expiresAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +97,27 @@ export namespace LeashCredential {
     /**
      *   property status: active
      *
-     *   display name: 'LeashId'
+     *   display name: 'IsRevoked'
      */
-    readonly leashId: $PropType['string'];
+    readonly isRevoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeashMinted'
+     *   display name: 'MintedAt'
      */
-    readonly leashMinted: $PropType['boolean'] | undefined;
+    readonly mintedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeashVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leashVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MintTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly mintTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +151,16 @@ export interface LeashCredential extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LeashCredential';
-  primaryKeyApiName: 'leashId';
+  primaryKeyApiName: 'credentialId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LeashCredential.ObjectSet;
     props: LeashCredential.Props;
     linksType: LeashCredential.Links;
     strictProps: LeashCredential.StrictProps;
-    requiredProps: 'leashId';
+    requiredProps: 'credentialId';
     apiName: 'LeashCredential';
-    description: 'A cryptographic leash credential used by the tomoshibi actor to attest its authority for publishing gated invitational content, signed via attest_sign and verified via verify_leash';
+    description: 'A minted credential that binds a governor decision to a specific invitational content artifact for controlled publication.';
     displayName: 'Leash Credential';
     icon: {
       type: 'blueprint';
@@ -153,36 +169,49 @@ export interface LeashCredential extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingLeashes: $ObjectMetadata.Link<InvitationalContent, false>;
+      authorizedPublications: $ObjectMetadata.Link<PublicationRecord, true>;
+      mintingDecision: $ObjectMetadata.Link<GovernorDecision, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'leashId';
+    primaryKeyApiName: 'credentialId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContentId'
-       */
-      contentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CredentialId'
+       */
+      credentialId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CredentialScope'
+       */
+      credentialScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecisionId'
+       */
+      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +227,9 @@ export interface LeashCredential extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryTimestamp'
+       *   display name: 'ExpiresAt'
        */
-      expiryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +239,27 @@ export interface LeashCredential extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeashId'
+       *   display name: 'IsRevoked'
        */
-      leashId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeashMinted'
+       *   display name: 'MintedAt'
        */
-      leashMinted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mintedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeashVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      leashVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MintTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      mintTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +275,7 @@ export interface LeashCredential extends $ObjectTypeDefinition {
     };
     rid: 'ri.LeashCredential';
     status: 'ACTIVE';
-    titleProperty: 'leashId';
+    titleProperty: 'credentialId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +285,7 @@ export const LeashCredential = {
   type: 'object',
   apiName: 'LeashCredential',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'leashId',
+  primaryKeyApiName: 'credentialId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LeashCredential',

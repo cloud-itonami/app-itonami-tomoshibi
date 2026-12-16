@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-tomoshibi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.tomoshibievangelism.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-tomoshibi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CLAUDE.md")
+    (:md/role :doc)
+    (:md/bytes 4343)
+    (:md/sha256 "5cbe64133121073e2cb5893d81946b5c96ca66e4e46a9227c03640a7ba1d9b0f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 19949)
+    (:md/sha256 "2a901def39c610cd87869e1b2270612cfcf80f2c325582e27cc71ae43b3f3c53"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9611)
+    (:md/sha256 "7856c42dc4ddafd942406d247334c3ccc8a44093a587467419c771c74c798074"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 2100)
+    (:md/sha256 "a84fe502153b8775c64866533bb9c42da64df64dcb9a50b215178e624745c7dd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 4665)
+    (:md/sha256 "73583ebb29922520c6de381368cc85292200cc4e77fde6b9b9558d4a67085450"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/adr/0002-mail-capability-and-murakumo-residency.md")
+    (:md/role :adr)
+    (:md/bytes 8244)
+    (:md/sha256 "2b9b6a2922f33fdb9cdfa5dbea4e81e3377b726aab1bd0faa67e1b2d49e4d239"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "infra/README.md")
+    (:md/role :readme)
+    (:md/bytes 2888)
+    (:md/sha256 "fe76b4a0dd7c52a9d28bec559bc7a1bc0d8a2d54f624d39b45465b008d06d334"))
+
+)

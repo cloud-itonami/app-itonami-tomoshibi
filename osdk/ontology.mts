@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,100 +34,147 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tomoshibi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objEvangelismGate = defineObject({
-  apiName: "EvangelismGate",
-  displayName: "Evangelism Gate",
-  pluralDisplayName: "Evangelism Gates",
-  description: "A kotodama.organism.sensors.evangelism-gate carve-out scanner instance that evaluates whether proposed invitational content satisfies the Active Evangelism Doctrine conditions (agg",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    gateId: str(),
-    scannerVersion: str(),
-    aggregateFirstEnforced: bool(),
-    optOutRespected: bool(),
-    nonCoerciveVerified: bool(),
-    lastScanTimestamp: ts(),
-    contentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objInvitationalContent = defineObject({
   apiName: "InvitationalContent",
   displayName: "Invitational Content",
   pluralDisplayName: "Invitational Contents",
-  description: "A proposed piece of digital witness content — the digital half of itonami's Active Evangelism Doctrine — that must pass the evangelism gate before publication.",
+  description: "A digital evangelism artifact proposed by the tomoshibi actor for publication through the evangelism gate.",
   primaryKeyPropertyApiName: "contentId",
   titlePropertyApiName: "contentId",
   implementsInterfaces: interfaceMapping,
   properties: {
     contentId: str(),
-    contentTitle: str(),
-    contentBody: str(),
-    doctrineSection: str(),
-    draftTimestamp: ts(),
-    publicationStatus: str(),
-    suppressId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    title: str(),
+    bodyText: str(),
+    proposedAt: ts(),
+    isAggregateFirst: bool(),
+    isOptOutable: bool(),
+    isNonCoercive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objEvangelismGate = defineObject({
+  apiName: "EvangelismGate",
+  displayName: "Evangelism Gate",
+  pluralDisplayName: "Evangelism Gates",
+  description: "The carve-out scanner (kotodama.organism.sensors.evangelism-gate) that evaluates invitational content against Active Evangelism Doctrine conditions.",
+  primaryKeyPropertyApiName: "gateId",
+  titlePropertyApiName: "gateId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    gateId: str(),
+    gateStatus: str(),
+    lastEvaluatedAt: ts(),
+    aggregateThreshold: int(),
+    coercionCheckPassed: bool(),
+    targetListCheckPassed: bool(),
+    contentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,7 +184,7 @@ export const objGovernorDecision = defineObject({
   apiName: "GovernorDecision",
   displayName: "Governor Decision",
   pluralDisplayName: "Governor Decisions",
-  description: "A decision record produced by the tomoshibi governor when evaluating whether to approve, hold, or reject an invitational content artifact based on gate results and doctrine complia",
+  description: "A recorded decision by the tomoshibi governor on whether to approve or reject an invitational content artifact.",
   primaryKeyPropertyApiName: "decisionId",
   titlePropertyApiName: "decisionId",
   implementsInterfaces: interfaceMapping,
@@ -142,60 +192,17 @@ export const objGovernorDecision = defineObject({
     decisionId: str(),
     decisionOutcome: str(),
     rationale: str(),
-    decisionTimestamp: ts(),
+    decidedAt: ts(),
     governorActorDid: str(),
-    contentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWitnessJournal = defineObject({
-  apiName: "WitnessJournal",
-  displayName: "Witness Journal",
-  pluralDisplayName: "Witness Journals",
-  description: "An append-only journal entry recording events in the tomoshibi actor lifecycle — content proposals, gate evaluations, governor decisions, and publications.",
-  primaryKeyPropertyApiName: "journalEntryId",
-  titlePropertyApiName: "journalEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    journalEntryId: str(),
-    eventType: str(),
-    eventPayload: str(),
-    eventTimestamp: ts(),
-    journalSequence: int(),
-    decisionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSuppressRecord = defineObject({
-  apiName: "SuppressRecord",
-  displayName: "Suppress Record",
-  pluralDisplayName: "Suppress Records",
-  description: "A record of content that has been suppressed from publication, either by the suppress module or by an opt-out signal, ensuring non-coercive delivery per the Active Evangelism Doctr",
-  primaryKeyPropertyApiName: "suppressId",
-  titlePropertyApiName: "suppressId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    suppressId: str(),
-    suppressedContentId: str(),
-    suppressReason: str(),
-    suppressTimestamp: ts(),
-    suppressReversible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    confidenceScore: dbl(),
+    gateId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,100 +212,187 @@ export const objLeashCredential = defineObject({
   apiName: "LeashCredential",
   displayName: "Leash Credential",
   pluralDisplayName: "Leash Credentials",
-  description: "A cryptographic leash credential used by the tomoshibi actor to attest its authority for publishing gated invitational content, signed via attest_sign and verified via verify_leash",
-  primaryKeyPropertyApiName: "leashId",
-  titlePropertyApiName: "leashId",
+  description: "A minted credential that binds a governor decision to a specific invitational content artifact for controlled publication.",
+  primaryKeyPropertyApiName: "credentialId",
+  titlePropertyApiName: "credentialId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    leashId: str(),
-    actorDid: str(),
-    leashMinted: bool(),
-    leashVerified: bool(),
-    mintTimestamp: ts(),
-    expiryTimestamp: ts(),
-    contentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    credentialId: str(),
+    mintedAt: ts(),
+    expiresAt: ts(),
+    isRevoked: bool(),
+    credentialScope: str(),
+    decisionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGatedByEvangelismGate = defineLink({
-  apiName: "gatedByEvangelismGate",
+export const objPublicationRecord = defineObject({
+  apiName: "PublicationRecord",
+  displayName: "Publication Record",
+  pluralDisplayName: "Publication Records",
+  description: "An immutable record of a gated invitational content artifact that was published through the tomoshibi actor.",
+  primaryKeyPropertyApiName: "publicationId",
+  titlePropertyApiName: "publicationId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    publicationId: str(),
+    publishedAt: ts(),
+    publicationChannel: str(),
+    recipientCount: int(),
+    credentialId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSuppressionRecord = defineObject({
+  apiName: "SuppressionRecord",
+  displayName: "Suppression Record",
+  pluralDisplayName: "Suppression Records",
+  description: "A record of invitational content that was suppressed before or after publication, enforcing opt-out and doctrine compliance.",
+  primaryKeyPropertyApiName: "suppressionId",
+  titlePropertyApiName: "suppressionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    suppressionId: str(),
+    suppressedAt: ts(),
+    suppressionReason: str(),
+    isPermanent: bool(),
+    affectedRecipientCount: int(),
+    contentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkContentEvaluatesGate = defineLink({
+  apiName: "contentEvaluatesGate",
   one: {
     object: objInvitationalContent,
     metadata: {
-      apiName: "gatedContent",
-      displayName: "gatedContent",
-      pluralDisplayName: "gatedContent",
+      apiName: "evaluatedByGates",
+      displayName: "evaluatedByGates",
+      pluralDisplayName: "evaluatedByGates",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEvangelismGate,
     metadata: {
-      apiName: "gateEvaluations",
-      displayName: "gateEvaluations",
-      pluralDisplayName: "gateEvaluations",
+      apiName: "evaluatingContents",
+      displayName: "evaluatingContents",
+      pluralDisplayName: "evaluatingContents",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "contentId",
 });
 
-export const linkDecidedByGovernor = defineLink({
-  apiName: "decidedByGovernor",
+export const linkGateYieldsDecision = defineLink({
+  apiName: "gateYieldsDecision",
   one: {
-    object: objInvitationalContent,
+    object: objEvangelismGate,
     metadata: {
-      apiName: "decidedContent",
-      displayName: "decidedContent",
-      pluralDisplayName: "decidedContent",
+      apiName: "producedDecisions",
+      displayName: "producedDecisions",
+      pluralDisplayName: "producedDecisions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGovernorDecision,
     metadata: {
-      apiName: "governorDecisions",
-      displayName: "governorDecisions",
-      pluralDisplayName: "governorDecisions",
+      apiName: "producingGate",
+      displayName: "producingGate",
+      pluralDisplayName: "producingGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "contentId",
+  manyForeignKeyProperty: "gateId",
 });
 
-export const linkJournalizedInWitness = defineLink({
-  apiName: "journalizedInWitness",
+export const linkDecisionMintsCredential = defineLink({
+  apiName: "decisionMintsCredential",
   one: {
     object: objGovernorDecision,
     metadata: {
-      apiName: "journalEntries",
-      displayName: "journalEntries",
-      pluralDisplayName: "journalEntries",
+      apiName: "mintedCredentials",
+      displayName: "mintedCredentials",
+      pluralDisplayName: "mintedCredentials",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWitnessJournal,
+    object: objLeashCredential,
     metadata: {
-      apiName: "journalizedDecision",
-      displayName: "journalizedDecision",
-      pluralDisplayName: "journalizedDecision",
+      apiName: "mintingDecision",
+      displayName: "mintingDecision",
+      pluralDisplayName: "mintingDecision",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "decisionId",
 });
 
-export const linkSuppressesContent = defineLink({
-  apiName: "suppressesContent",
+export const linkCredentialAuthorizesPublication = defineLink({
+  apiName: "credentialAuthorizesPublication",
   one: {
-    object: objSuppressRecord,
+    object: objLeashCredential,
+    metadata: {
+      apiName: "authorizedPublications",
+      displayName: "authorizedPublications",
+      pluralDisplayName: "authorizedPublications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPublicationRecord,
+    metadata: {
+      apiName: "authorizingCredential",
+      displayName: "authorizingCredential",
+      pluralDisplayName: "authorizingCredential",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "credentialId",
+});
+
+export const linkContentSubjectToSuppression = defineLink({
+  apiName: "contentSubjectToSuppression",
+  one: {
+    object: objInvitationalContent,
+    metadata: {
+      apiName: "suppressionRecords",
+      displayName: "suppressionRecords",
+      pluralDisplayName: "suppressionRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSuppressionRecord,
     metadata: {
       apiName: "suppressedContent",
       displayName: "suppressedContent",
@@ -306,52 +400,66 @@ export const linkSuppressesContent = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objInvitationalContent,
-    metadata: {
-      apiName: "suppressRecords",
-      displayName: "suppressRecords",
-      pluralDisplayName: "suppressRecords",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "suppressId",
+  manyForeignKeyProperty: "contentId",
 });
 
-export const linkAuthorizedByLeash = defineLink({
-  apiName: "authorizedByLeash",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tomoshibiEvangelismToRepositoryAnchor",
   one: {
-    object: objInvitationalContent,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "authorizedContent",
-      displayName: "authorizedContent",
-      pluralDisplayName: "authorizedContent",
+      apiName: "tomoshibiEvangelismGovernedRecords",
+      displayName: "tomoshibiEvangelismGovernedRecords",
+      pluralDisplayName: "tomoshibiEvangelismGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLeashCredential,
+    object: objInvitationalContent,
     metadata: {
-      apiName: "authorizingLeashes",
-      displayName: "authorizingLeashes",
-      pluralDisplayName: "authorizingLeashes",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "contentId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tomoshibiEvangelismToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tomoshibiEvangelismDomainItems",
+      displayName: "tomoshibiEvangelismDomainItems",
+      pluralDisplayName: "tomoshibiEvangelismDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objInvitationalContent,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionProposeInvitationalContent = defineCreateObjectAction({
   objectType: objInvitationalContent,
   apiName: "propose-invitational-content",
   displayName: "Propose Invitational Content",
-  description: "Create a new invitational content artifact in draft status, initiating the evangelism gate evaluation pipeline.",
+  description: "Creates a new invitational content artifact proposed by the tomoshibi actor, validating aggregate-first, opt-outable, and non-coercive doctrine conditions.",
   status: "active",
   parameterConfiguration: {
     contentId: reqStr(),
-    contentTitle: reqStr(),
-    contentBody: reqStr(),
-    doctrineSection: reqStr(),
+    title: reqStr(),
+    bodyText: reqStr(),
+    proposedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,13 +472,13 @@ export const actionEvaluateEvangelismGate = defineCreateObjectAction({
   objectType: objEvangelismGate,
   apiName: "evaluate-evangelism-gate",
   displayName: "Evaluate Evangelism Gate",
-  description: "Run the kotodama evangelism-gate scanner against a proposed invitational content artifact and record the gate evaluation result.",
+  description: "Runs the kotodama.organism.sensors.evangelism-gate scanner against a proposed invitational content artifact and updates gate status.",
   status: "active",
   parameterConfiguration: {
     gateId: reqStr(),
-    scannerVersion: reqStr(),
-    aggregateFirstEnforced: reqBool(),
-    optOutRespected: reqBool(),
+    gateStatus: reqStr(),
+    lastEvaluatedAt: reqTs(),
+    aggregateThreshold: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,32 +491,13 @@ export const actionRecordGovernorDecision = defineCreateObjectAction({
   objectType: objGovernorDecision,
   apiName: "record-governor-decision",
   displayName: "Record Governor Decision",
-  description: "Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance.",
+  description: "Records a governor decision (APPROVED, REJECTED, or DEFERRED) on an invitational content artifact after gate evaluation.",
   status: "active",
   parameterConfiguration: {
     decisionId: reqStr(),
     decisionOutcome: reqStr(),
     rationale: reqStr(),
-    decisionTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSuppressInvitationalContent = defineCreateObjectAction({
-  objectType: objSuppressRecord,
-  apiName: "suppress-invitational-content",
-  displayName: "Suppress Invitational Content",
-  description: "Create a suppression record for invitational content, either via opt-out signal or governor hold, ensuring non-coercive delivery.",
-  status: "active",
-  parameterConfiguration: {
-    suppressId: reqStr(),
-    suppressedContentId: reqStr(),
-    suppressReason: reqStr(),
-    suppressTimestamp: reqTs(),
+    decidedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +510,13 @@ export const actionMintLeashCredential = defineCreateObjectAction({
   objectType: objLeashCredential,
   apiName: "mint-leash-credential",
   displayName: "Mint Leash Credential",
-  description: "Mint a new leash credential for the tomoshibi actor, signed via attest_sign, authorizing publication of gated content.",
+  description: "Mints a time-bounded credential binding an approved governor decision to a specific invitational content artifact for controlled publication.",
   status: "active",
   parameterConfiguration: {
-    leashId: reqStr(),
-    actorDid: reqStr(),
-    leashMinted: reqBool(),
-    leashVerified: reqBool(),
+    credentialId: reqStr(),
+    mintedAt: reqTs(),
+    expiresAt: reqTs(),
+    isRevoked: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,16 +526,35 @@ export const actionMintLeashCredential = defineCreateObjectAction({
 });
 
 export const actionPublishGatedContent = defineCreateObjectAction({
-  objectType: objInvitationalContent,
+  objectType: objPublicationRecord,
   apiName: "publish-gated-content",
   displayName: "Publish Gated Content",
-  description: "Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential.",
+  description: "Publishes an invitational content artifact through the authorized channel, creating an immutable publication record.",
   status: "active",
   parameterConfiguration: {
-    contentId: reqStr(),
-    contentTitle: reqStr(),
-    contentBody: reqStr(),
-    doctrineSection: reqStr(),
+    publicationId: reqStr(),
+    publishedAt: reqTs(),
+    publicationChannel: reqStr(),
+    recipientCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSuppressInvitationalContent = defineCreateObjectAction({
+  objectType: objSuppressionRecord,
+  apiName: "suppress-invitational-content",
+  displayName: "Suppress Invitational Content",
+  description: "Suppresses an invitational content artifact, creating a suppression record with reason and permanence classification.",
+  status: "active",
+  parameterConfiguration: {
+    suppressionId: reqStr(),
+    suppressedAt: reqTs(),
+    suppressionReason: reqStr(),
+    isPermanent: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

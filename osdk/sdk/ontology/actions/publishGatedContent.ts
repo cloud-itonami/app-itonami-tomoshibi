@@ -11,22 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishGatedContent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentBody: {
-      displayName: 'ContentBody';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    contentId: {
-      displayName: 'ContentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    contentTitle: {
-      displayName: 'ContentTitle';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,17 +23,11 @@ export namespace publishGatedContent {
       nullable: false;
       type: 'timestamp';
     };
-    doctrineSection: {
-      displayName: 'DoctrineSection';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    draftTimestamp: {
-      displayName: 'DraftTimestamp';
+    credentialId: {
+      displayName: 'CredentialId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,14 +47,38 @@ export namespace publishGatedContent {
       nullable: false;
       type: 'string';
     };
-    publicationStatus: {
-      displayName: 'PublicationStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    suppressId: {
-      displayName: 'SuppressId';
+    publicationChannel: {
+      displayName: 'PublicationChannel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publicationId: {
+      displayName: 'PublicationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    recipientCount: {
+      displayName: 'RecipientCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,20 +98,14 @@ export namespace publishGatedContent {
   };
 
   /**
-   * Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential.
+   * Publishes an invitational content artifact through the authorized channel, creating an immutable publication record.
    */
   export interface Params {
-    readonly contentBody: ActionParam.PrimitiveType<'string'>;
-
-    readonly contentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly contentTitle: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly doctrineSection: ActionParam.PrimitiveType<'string'>;
-
-    readonly draftTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly credentialId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,9 +113,17 @@ export namespace publishGatedContent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly suppressId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publicationChannel: ActionParam.PrimitiveType<'string'>;
+
+    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly recipientCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace publishGatedContent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential.
+     * Publishes an invitational content artifact through the authorized channel, creating an immutable publication record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishGatedContent.Params,
@@ -140,33 +148,34 @@ export namespace publishGatedContent {
 }
 
 /**
- * Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential.
+ * Publishes an invitational content artifact through the authorized channel, creating an immutable publication record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentBody
- * @param {ActionParam.PrimitiveType<"string">} contentId
- * @param {ActionParam.PrimitiveType<"string">} contentTitle
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} doctrineSection
- * @param {ActionParam.PrimitiveType<"timestamp">} [draftTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [credentialId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [publicationStatus]
- * @param {ActionParam.PrimitiveType<"string">} [suppressId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationChannel
+ * @param {ActionParam.PrimitiveType<"string">} publicationId
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"integer">} recipientCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishGatedContent extends ActionDefinition<publishGatedContent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishGatedContent';
-    description: 'Transition a governor-approved invitational content artifact to published status, contingent on a valid leash credential.';
+    description: 'Publishes an invitational content artifact through the authorized channel, creating an immutable publication record.';
     displayName: 'Publish Gated Content';
     modifiedEntities: {
-      InvitationalContent: {
+      PublicationRecord: {
         created: true;
         modified: false;
       };

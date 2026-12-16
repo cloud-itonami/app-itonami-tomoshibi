@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordGovernorDecision {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentId: {
-      displayName: 'ContentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    decidedAt: {
+      displayName: 'DecidedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -35,12 +47,6 @@ export namespace recordGovernorDecision {
       nullable: false;
       type: 'string';
     };
-    decisionTimestamp: {
-      displayName: 'DecisionTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
@@ -51,6 +57,12 @@ export namespace recordGovernorDecision {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    gateId: {
+      displayName: 'GateId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -65,10 +77,22 @@ export namespace recordGovernorDecision {
       nullable: true;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     rationale: {
       displayName: 'Rationale';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +110,36 @@ export namespace recordGovernorDecision {
   };
 
   /**
-   * Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance.
+   * Records a governor decision (APPROVED, REJECTED, or DEFERRED) on an invitational content artifact after gate evaluation.
    */
   export interface Params {
-    readonly contentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly decidedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly decisionId: ActionParam.PrimitiveType<'string'>;
 
     readonly decisionOutcome: ActionParam.PrimitiveType<'string'>;
 
-    readonly decisionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly gateId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly governorActorDid?: ActionParam.PrimitiveType<'string'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly rationale: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordGovernorDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance.
+     * Records a governor decision (APPROVED, REJECTED, or DEFERRED) on an invitational content artifact after gate evaluation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordGovernorDecision.Params,
@@ -132,29 +164,33 @@ export namespace recordGovernorDecision {
 }
 
 /**
- * Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance.
+ * Records a governor decision (APPROVED, REJECTED, or DEFERRED) on an invitational content artifact after gate evaluation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [contentId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} decidedAt
  * @param {ActionParam.PrimitiveType<"string">} decisionId
  * @param {ActionParam.PrimitiveType<"string">} decisionOutcome
- * @param {ActionParam.PrimitiveType<"timestamp">} decisionTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [gateId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [governorActorDid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} rationale
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordGovernorDecision extends ActionDefinition<recordGovernorDecision.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordGovernorDecision';
-    description: 'Log a governor decision (approve, hold, or reject) for a gated invitational content artifact based on gate results and doctrine compliance.';
+    description: 'Records a governor decision (APPROVED, REJECTED, or DEFERRED) on an invitational content artifact after gate evaluation.';
     displayName: 'Record Governor Decision';
     modifiedEntities: {
       GovernorDecision: {

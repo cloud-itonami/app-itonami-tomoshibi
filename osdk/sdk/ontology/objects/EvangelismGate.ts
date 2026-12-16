@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { InvitationalContent } from './InvitationalContent.js';
+import type { GovernorDecision } from './GovernorDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,47 @@ import type {
 
 export namespace EvangelismGate {
   export type PropertyKeys =
-    | 'aggregateFirstEnforced'
+    | 'aggregateThreshold'
+    | 'canonicalTargetId'
+    | 'coercionCheckPassed'
     | 'contentId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'gateId'
+    | 'gateStatus'
     | 'governanceStatus'
-    | 'lastScanTimestamp'
-    | 'nonCoerciveVerified'
-    | 'optOutRespected'
-    | 'scannerVersion'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetListCheckPassed'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gateEvaluations: $SingleLinkAccessor<InvitationalContent>;
+    readonly evaluatingContents: $SingleLinkAccessor<InvitationalContent>;
+    readonly producedDecisions: GovernorDecision.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AggregateFirstEnforced'
+     *   display name: 'AggregateThreshold'
      */
-    readonly aggregateFirstEnforced: $PropType['boolean'] | undefined;
+    readonly aggregateThreshold: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoercionCheckPassed'
+     */
+    readonly coercionCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +92,39 @@ export namespace EvangelismGate {
     /**
      *   property status: active
      *
+     *   display name: 'GateStatus'
+     */
+    readonly gateStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastScanTimestamp'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly lastScanTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NonCoerciveVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nonCoerciveVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OptOutRespected'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly optOutRespected: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScannerVersion'
+     *   display name: 'TargetListCheckPassed'
      */
-    readonly scannerVersion: $PropType['string'] | undefined;
+    readonly targetListCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface EvangelismGate extends $ObjectTypeDefinition {
     strictProps: EvangelismGate.StrictProps;
     requiredProps: 'gateId';
     apiName: 'EvangelismGate';
-    description: 'A kotodama.organism.sensors.evangelism-gate carve-out scanner instance that evaluates whether proposed invitational content satisfies the Active Evangelism Doctrine conditions (agg';
+    description: 'The carve-out scanner (kotodama.organism.sensors.evangelism-gate) that evaluates invitational content against Active Evangelism Doctrine conditions.';
     displayName: 'Evangelism Gate';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface EvangelismGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateEvaluations: $ObjectMetadata.Link<InvitationalContent, false>;
+      evaluatingContents: $ObjectMetadata.Link<InvitationalContent, false>;
+      producedDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'gateId';
@@ -168,9 +192,21 @@ export interface EvangelismGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AggregateFirstEnforced'
+       *   display name: 'AggregateThreshold'
        */
-      aggregateFirstEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      aggregateThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoercionCheckPassed'
+       */
+      coercionCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +240,39 @@ export interface EvangelismGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GateStatus'
+       */
+      gateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastScanTimestamp'
+       *   display name: 'LastEvaluatedAt'
        */
-      lastScanTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NonCoerciveVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      nonCoerciveVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OptOutRespected'
+       *   display name: 'RepositoryAnchorId'
        */
-      optOutRespected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScannerVersion'
+       *   display name: 'TargetListCheckPassed'
        */
-      scannerVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      targetListCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
